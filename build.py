@@ -35,10 +35,14 @@ def img_attr(url):
     return esc(url, quote=False)
 
 
+def absurl(url):
+    return BASE + url if url.startswith("/") else url
+
+
 def card(s):
     t, u = esc(s["title"]), "/stories/" + s["slug"]
     return (f'<article class="card" data-index="{s["index"]}"><div class="card-img"><a href="{u}" aria-label="Read {t}">'
-            f'<img src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" loading="lazy" decoding="async" width="800" height="530"></a>'
+            f'<img src="{img_attr(s.get("thumb") or s["image"])}" alt="{esc(s["alt"])}" loading="lazy" decoding="async" width="800" height="450"></a>'
             f'<button class="mark" data-bookmark="{s["index"]}" data-title="{t}" aria-label="Save {t}" aria-pressed="false">♡</button></div>'
             f'<div class="meta">{esc(s["category"])} · {s["minutes"]} min read</div><h3><a href="{u}">{t}</a></h3>'
             f'<p>{esc(s["summary"])}</p><div class="story-date">{long_date(s["date"])} · Original fiction</div>'
@@ -84,7 +88,7 @@ def head(title, desc, path, image, typ, extra_ld, extra_meta=""):
     url = BASE + path
     t = esc(title)
     d = esc(desc)
-    im = img_attr(image)
+    im = img_attr(absurl(image))
     return (
         '<!doctype html><html lang="en-US"><head><meta charset="utf-8">'
         '<script src="https://jsc.adskeeper.com/site/1120556.js" async></script>'
@@ -137,7 +141,7 @@ def story_page(s, others, cats):
           '"datePublished":"%s","dateModified":"%s","inLanguage":"en-US","genre":%s,"isAccessibleForFree":true,"wordCount":%d,'
           '"author":{"@id":"%s/#publisher"},"publisher":{"@id":"%s/#publisher"},"image":[%s],"creativeWorkStatus":"Fiction"}') % (
         full, *(json.dumps(x, ensure_ascii=False) for x in (s["title"], s["title"], s["summary"])), full, full,
-        s["date"], s["date"], json.dumps(s["category"]), s["words"], BASE, BASE, json.dumps(s["image"]))
+        s["date"], s["date"], json.dumps(s["category"]), s["words"], BASE, BASE, json.dumps(absurl(s["image"])))
     bc = ('{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"%s/"},'
           '{"@type":"ListItem","position":2,"name":%s,"item":"%s/categories/%s"},{"@type":"ListItem","position":3,"name":%s,"item":"%s"}]}') % (
         BASE, json.dumps(cat["h1"], ensure_ascii=False), BASE, cat["slug"], json.dumps(s["title"], ensure_ascii=False), full)
@@ -157,13 +161,13 @@ def story_page(s, others, cats):
         f'<button data-bookmark="{s["index"]}" data-title="{t}" data-full aria-pressed="false">♡ Save story</button><button id="resume" hidden>Resume reading</button></div>'
         '<p class="disclosure">A work of fiction. This story was created with AI assistance. Characters and events are imagined. '
         '<a href="/editorial">Our editorial approach</a>.</p>'
-        f'<img class="article-picture" src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" width="1000" height="550" decoding="async">'
+        f'<img class="article-picture" src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" width="1600" height="900" decoding="async">'
         f'<div class="prose">{story_body(s["body"])}</div>' + ad(END_WIDGET) +
         '<div class="story-end">The end. Thank you for spending a little time with us.</div>'
         '<div class="share" aria-label="Share this story"><button id="native-share">Share story</button>'
         f'<button data-copy="{share_url}">Copy link</button>'
         f'<a href="https://www.facebook.com/sharer/sharer.php?u={q(full)}" target="_blank" rel="noopener noreferrer">Facebook</a>'
-        f'<a href="https://www.pinterest.com/pin/create/button/?url={q(full)}&media={q(s["image"])}&description={q(s["title"] + " — " + s["summary"])}" target="_blank" rel="noopener noreferrer">Pinterest</a>'
+        f'<a href="https://www.pinterest.com/pin/create/button/?url={q(full)}&media={q(absurl(s["image"]))}&description={q(s["title"] + " — " + s["summary"])}" target="_blank" rel="noopener noreferrer">Pinterest</a>'
         f'<button data-copy="{esc(excerpt)}">Copy story excerpt</button><span id="share-status" class="share-status" role="status"></span></div>'
         f'<p class="note">Found an issue or want to share a thought? <a href="/contact?story={q(url)}">Contact the publisher</a>.</p></article>'
         '<section class="related"><div class="eyebrow">There’s another story waiting</div><h2>Stay a little longer.</h2>'
@@ -198,7 +202,7 @@ def retarget(tpl, path, title=None):
 
 
 def set_images(tpl, image):
-    im = img_attr(image)
+    im = img_attr(absurl(image))
     tpl = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + im, tpl)
     tpl = re.sub(r'(<meta name="twitter:image" content=")[^"]*', lambda m: m.group(1) + im, tpl)
     return tpl
