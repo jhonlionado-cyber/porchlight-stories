@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /publisher-setup
+Disallow: /saved
+Sitemap: https://the-porchlight-stories-mardy.edgedmusic2.chatgpt.site/sitemap.xml
