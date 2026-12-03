@@ -287,6 +287,13 @@ def main():
     locs = ["/", "/stories"] + ["/categories/" + c for c in cats] + ["/about", "/contact", "/privacy", "/editorial", "/terms"] + ["/stories/" + s["slug"] for s in stories]
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{l}</loc></url>" for l in locs) + "</urlset>")
+    # every story page must carry the ad loader (head) and both in-article widgets
+    for s in stories:
+        pg = open(os.path.join(OUT, "stories", s["slug"], "index.html"), encoding="utf-8").read()
+        need = ["jsc.adskeeper.com/site/1120556.js", 'data-widget-id="%s"' % MID_WIDGET, 'data-widget-id="%s"' % END_WIDGET]
+        missing = [n for n in need if n not in pg]
+        if missing:
+            raise SystemExit("ads missing on %s: %s" % (s["slug"], missing))
     print(f"built {len(stories)} stories, {pages} shelf pages -> {OUT}")
 
 
