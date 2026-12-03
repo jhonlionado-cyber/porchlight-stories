@@ -1,0 +1,20 @@
+{
+ "family": {
+  "slug": "family",
+  "name": "Family",
+  "h1": "Heartwarming Family Stories",
+  "intro": "Original fiction about mothers, daughters, grandmothers, and the ties that carry us through life."
+ },
+ "second-chances": {
+  "slug": "second-chances",
+  "name": "Second chances",
+  "h1": "Second-Chance Stories",
+  "intro": "Gentle fiction about starting again, finding love and purpose, and making room for a different tomorrow."
+ },
+ "friendship": {
+  "slug": "friendship",
+  "name": "Friendship",
+  "h1": "Stories About Friendship After 60",
+  "intro": "Old friends, unexpected companions, and the courage to pull up another chair. Warm fiction about connection in later life."
+ }
+}

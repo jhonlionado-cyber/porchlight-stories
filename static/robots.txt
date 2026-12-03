@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /publisher-setup
+Disallow: /saved
+Sitemap: https://porchlight-stories-qqj1.onrender.com/sitemap.xml
