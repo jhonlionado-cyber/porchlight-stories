@@ -17,9 +17,9 @@ if(hasOptional&&!consent)banner.hidden=false;applyConsent();document.querySelect
 document.getElementById('contact-form')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,output=document.getElementById('contact-result'),button=form.querySelector('button[type=submit]');if(!form.reportValidity())return;button.disabled=true;output.textContent='Sending…';try{const payload=Object.fromEntries(new FormData(form));const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to send');output.textContent='Your message has been saved for the publisher. Reference: '+d.reference+'. Replies are not automatic.';form.reset()}catch(err){output.textContent=err.message||'Unable to send. Please try again later.'}finally{button.disabled=false}});
 })();
 ;(function(){
-  // Hide an ad slot (label and frame included) when the ad network has nothing to show,
-  // and bring it back automatically if an ad arrives later.
-  function sync(){document.querySelectorAll('aside.story-ad').forEach(function(a){var w=a.querySelector('[data-type="_mgwidget"]');a.hidden=!(w&&w.offsetHeight>20)})}
-  document.querySelectorAll('aside.story-ad').forEach(function(a){a.hidden=true;var w=a.querySelector('[data-type="_mgwidget"]');if(w&&window.MutationObserver)new MutationObserver(sync).observe(w,{childList:true,subtree:true,attributes:true})});
-  window.addEventListener('load',function(){[1500,4000,9000].forEach(function(t){setTimeout(sync,t)})});
+  // Collapse an ad slot (label and frame included) while the network has no ad to show;
+  // the widget stays in the layout so it can still load, and the slot reopens when an ad arrives.
+  function sync(){document.querySelectorAll('aside.story-ad').forEach(function(a){var w=a.querySelector('[data-type="_mgwidget"]');a.classList.toggle('ad-empty',!(w&&w.offsetHeight>20))})}
+  document.querySelectorAll('aside.story-ad').forEach(function(a){a.classList.add('ad-empty');var w=a.querySelector('[data-type="_mgwidget"]');if(w&&window.MutationObserver)new MutationObserver(sync).observe(w,{childList:true,subtree:true,attributes:true})});
+  window.addEventListener('load',function(){[1500,4000,9000,15000].forEach(function(t){setTimeout(sync,t)})});
 })();
