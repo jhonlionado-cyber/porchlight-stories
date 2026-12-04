@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "public")
 BASE = "https://porchlight-stories-qqj1.onrender.com"
 PAGE_SIZE = 12
-MID_WIDGET, END_WIDGET = "2144264", "2128672"
+MID_WIDGET, END_WIDGET = "2145872", "2145871"
 
 esc = html.escape
 
@@ -91,7 +91,7 @@ def head(title, desc, path, image, typ, extra_ld, extra_meta=""):
     im = img_attr(absurl(image))
     return (
         '<!doctype html><html lang="en-US"><head><meta charset="utf-8">'
-        '<script src="https://jsc.adskeeper.com/site/1120556.js" async></script>'
+        '<script src="https://jsc.adskeeper.com/site/1125083.js" async></script>'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{t}</title><meta name="description" content="{d}">'
         '<meta name="robots" content="index,follow,max-image-preview:large">'
@@ -294,7 +294,7 @@ def main():
     # every story page must carry the ad loader (head) and both in-article widgets
     for s in stories:
         pg = open(os.path.join(OUT, "stories", s["slug"], "index.html"), encoding="utf-8").read()
-        need = ["jsc.adskeeper.com/site/1120556.js", 'data-widget-id="%s"' % MID_WIDGET, 'data-widget-id="%s"' % END_WIDGET]
+        need = ["jsc.adskeeper.com/site/1125083.js", 'data-widget-id="%s"' % MID_WIDGET, 'data-widget-id="%s"' % END_WIDGET]
         missing = [n for n in need if n not in pg]
         if missing:
             raise SystemExit("ads missing on %s: %s" % (s["slug"], missing))
