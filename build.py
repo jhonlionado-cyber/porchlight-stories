@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "public")
 BASE = "https://porchlight-stories-qqj1.onrender.com"
 PAGE_SIZE = 12
-MID_WIDGET, END_WIDGET = "2145872", "2145871"
+MID_WIDGET, END_WIDGET = "2145883", "2145871"
 
 esc = html.escape
 
