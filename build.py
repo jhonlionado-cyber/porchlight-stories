@@ -15,9 +15,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "public")
 BASE = "https://porchlight-stories-qqj1.onrender.com"
 PAGE_SIZE = 12
-MID_WIDGET, END_WIDGET = "2145883", "2145871"
+MID_WIDGET, END_WIDGET = "2145883", ""   # end-of-story slot is off while the working widget sits at the top
 POPUP_WIDGET = "2145872"   # pop-up / toaster widget, once per story page
-HEADER_WIDGET = ""         # set to a Header widget id to show an ad at the top of every story
+HEADER_WIDGET = "2145871"  # top-of-article ad (the widget that currently fills)
 
 esc = html.escape
 
@@ -136,7 +136,7 @@ FOOTER = ('<footer><div class="footer-inner"><div><a class="logo" style="font-si
           '<aside id="consent" class="consent" aria-label="Privacy choices" hidden><p>May we use optional analytics? Analytics helps us '
           'understand readership. Reading works without it. <a href="/privacy">Read our privacy notice</a>.</p><div class="consent-actions">'
           '<button data-consent="none">Reject optional</button><button data-consent="analytics">Accept analytics</button></div></aside>'
-          '<script type="application/json" id="site-config">{"ga4":""}</script><script src="/assets/site.js" defer></script></body></html>')
+          '<script type="application/json" id="site-config">{"ga4":"","gtm":"GTM-T8RV9MVK"}</script><script src="/assets/site.js" defer></script></body></html>')
 
 
 def story_page(s, others, cats):
@@ -169,7 +169,7 @@ def story_page(s, others, cats):
         '<p class="disclosure">A work of fiction. This story was created with AI assistance. Characters and events are imagined. '
         '<a href="/editorial">Our editorial approach</a>.</p>' +
         (ad(HEADER_WIDGET) if HEADER_WIDGET else "") + f'<img class="article-picture" src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" width="1600" height="900" decoding="async">'
-        f'<div class="prose">{story_body(s["body"])}</div>' + ad(END_WIDGET) + popup(POPUP_WIDGET) +
+        f'<div class="prose">{story_body(s["body"])}</div>' + (ad(END_WIDGET) if END_WIDGET else "") + popup(POPUP_WIDGET) +
         '<div class="story-end">The end. Thank you for spending a little time with us.</div>'
         '<div class="share" aria-label="Share this story"><button id="native-share">Share story</button>'
         f'<button data-copy="{share_url}">Copy link</button>'
