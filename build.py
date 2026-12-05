@@ -136,7 +136,7 @@ FOOTER = ('<footer><div class="footer-inner"><div><a class="logo" style="font-si
           '<aside id="consent" class="consent" aria-label="Privacy choices" hidden><p>May we use optional analytics? Analytics helps us '
           'understand readership. Reading works without it. <a href="/privacy">Read our privacy notice</a>.</p><div class="consent-actions">'
           '<button data-consent="none">Reject optional</button><button data-consent="analytics">Accept analytics</button></div></aside>'
-          '<script type="application/json" id="site-config">{"ga4":"","gtm":"GTM-T8RV9MVK"}</script><script src="/assets/site.js" defer></script></body></html>')
+          '<script type="application/json" id="site-config">{"ga4":"G-1C9RG9V9MK","gtm":"GTM-T8RV9MVK"}</script><script src="/assets/site.js" defer></script></body></html>')
 
 
 def story_page(s, others, cats):
