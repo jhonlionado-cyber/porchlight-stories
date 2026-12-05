@@ -16,6 +16,8 @@ OUT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROO
 BASE = "https://porchlight-stories-qqj1.onrender.com"
 PAGE_SIZE = 12
 MID_WIDGET, END_WIDGET = "2145883", "2145871"
+POPUP_WIDGET = "2145872"   # pop-up / toaster widget, once per story page
+HEADER_WIDGET = ""         # set to a Header widget id to show an ad at the top of every story
 
 esc = html.escape
 
@@ -24,6 +26,11 @@ def ad(widget):
     return ('<aside class="story-ad" aria-label="Advertisement"><div class="ad-label">Advertisement</div>'
             f'<div data-type="_mgwidget" data-widget-id="{widget}"></div>'
             '<script>(function(w,q){w[q]=w[q]||[];w[q].push(["_mgc.load"])})(window,"_mgq");</script></aside>')
+
+
+def popup(widget):
+    return (f'<div data-type="_mgwidget" data-widget-id="{widget}"></div>'
+            '<script>(function(w,q){w[q]=w[q]||[];w[q].push(["_mgc.load"])})(window,"_mgq");</script>')
 
 
 def long_date(iso):
@@ -160,9 +167,9 @@ def story_page(s, others, cats):
         '<button id="larger" aria-label="Increase text size">A+</button><button id="theme" aria-label="Toggle evening reading colors">☾ Evening mode</button>'
         f'<button data-bookmark="{s["index"]}" data-title="{t}" data-full aria-pressed="false">♡ Save story</button><button id="resume" hidden>Resume reading</button></div>'
         '<p class="disclosure">A work of fiction. This story was created with AI assistance. Characters and events are imagined. '
-        '<a href="/editorial">Our editorial approach</a>.</p>'
-        f'<img class="article-picture" src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" width="1600" height="900" decoding="async">'
-        f'<div class="prose">{story_body(s["body"])}</div>' + ad(END_WIDGET) +
+        '<a href="/editorial">Our editorial approach</a>.</p>' +
+        (ad(HEADER_WIDGET) if HEADER_WIDGET else "") + f'<img class="article-picture" src="{img_attr(s["image"])}" alt="{esc(s["alt"])}" width="1600" height="900" decoding="async">'
+        f'<div class="prose">{story_body(s["body"])}</div>' + ad(END_WIDGET) + popup(POPUP_WIDGET) +
         '<div class="story-end">The end. Thank you for spending a little time with us.</div>'
         '<div class="share" aria-label="Share this story"><button id="native-share">Share story</button>'
         f'<button data-copy="{share_url}">Copy link</button>'
@@ -294,7 +301,7 @@ def main():
     # every story page must carry the ad loader (head) and both in-article widgets
     for s in stories:
         pg = open(os.path.join(OUT, "stories", s["slug"], "index.html"), encoding="utf-8").read()
-        need = ["jsc.adskeeper.com/site/1125083.js", 'data-widget-id="%s"' % MID_WIDGET, 'data-widget-id="%s"' % END_WIDGET]
+        need = ["jsc.adskeeper.com/site/1125083.js"] + ['data-widget-id="%s"' % w for w in (MID_WIDGET, END_WIDGET, POPUP_WIDGET, HEADER_WIDGET) if w]
         missing = [n for n in need if n not in pg]
         if missing:
             raise SystemExit("ads missing on %s: %s" % (s["slug"], missing))
